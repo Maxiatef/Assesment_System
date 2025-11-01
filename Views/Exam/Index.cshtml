@@ -1,0 +1,184 @@
+@model IEnumerable<Assesment.Models.Exam>
+
+@{
+    ViewData["Title"] = "Available Exams";
+}
+
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        color: #6b7280;
+        font-size: 1.1rem;
+    }
+
+    .exam-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .exam-card {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .exam-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .exam-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        border-color: #667eea;
+    }
+
+    .exam-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .exam-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+    }
+
+    .exam-description {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .exam-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logout-section {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 2px solid #e5e7eb;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #d1d5db;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+    }
+
+    @@media (max-width: 768px) {
+        .exam-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .page-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .exam-title {
+            font-size: 1.1rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .exam-card {
+            padding: 1.5rem;
+        }
+
+        .exam-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h2><i class="fas fa-file-alt"></i> Available Exams</h2>
+    <p>Choose an exam to test your knowledge</p>
+</div>
+
+@if (Model.Any())
+{
+    <div class="exam-grid">
+        @foreach (var exam in Model)
+        {
+            <div class="exam-card">
+                <div class="exam-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="exam-title">@exam.Title</div>
+                <div class="exam-description">
+                    @(string.IsNullOrEmpty(exam.Description) ? "Click below to start this exam" : exam.Description)
+                </div>
+                <div class="exam-footer">
+                    <a href="@Url.Action("TakeExam", new { id = exam.Id })" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Start Exam
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No Exams Available</h3>
+        <p>There are currently no approved exams. Please check back later.</p>
+    </div>
+}
+
+<div class="logout-section">
+    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</div>

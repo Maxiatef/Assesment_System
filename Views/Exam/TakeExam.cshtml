@@ -1,0 +1,154 @@
+@{
+    ViewData["Title"] = "Take Exam";
+    var exam = ViewBag.Exam as Assesment.Models.Exam;
+}
+
+<style>
+    .exam-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .exam-header {
+        text-align: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .exam-header i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .exam-header h2 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .exam-body {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-box {
+        background: #f0f9ff;
+        border-left: 4px solid #3b82f6;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .info-box i {
+        color: #3b82f6;
+        margin-right: 0.5rem;
+    }
+
+    .score-input-group {
+        background: #f9fafb;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .score-input-group label {
+        font-weight: 600;
+        color: #374151;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .score-input-wrapper {
+        position: relative;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .score-input-wrapper input {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        border: 3px solid #667eea;
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .score-input-wrapper input:focus {
+        border-color: #764ba2;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .submit-section {
+        text-align: center;
+    }
+
+    @@media (max-width: 576px) {
+        .exam-header {
+            padding: 1.5rem;
+        }
+
+        .exam-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .exam-header i {
+            font-size: 2rem;
+        }
+
+        .exam-body {
+            padding: 1.5rem;
+        }
+
+        .score-input-wrapper input {
+            font-size: 1.5rem;
+            padding: 0.75rem;
+        }
+
+        .score-input-group {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="exam-container">
+    <div class="exam-header">
+        <i class="fas fa-clipboard-list"></i>
+        <h2>@exam.Title</h2>
+        <p>@exam.Description</p>
+    </div>
+
+    <div class="exam-body">
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <strong>Note:</strong> This is a simulation. In a real system, the Word document would be displayed or downloaded for you to complete.
+        </div>
+
+        <form asp-action="SubmitExam" method="post">
+            <input type="hidden" name="examId" value="@exam.Id" />
+            
+            <div class="score-input-group">
+                <label for="score">
+                    <i class="fas fa-star"></i> Enter Your Score
+                </label>
+                <div class="score-input-wrapper">
+                    <input type="number" id="score" name="score" class="form-control" min="0" max="100" placeholder="0-100" required />
+                </div>
+                <div class="text-center mt-2 text-muted">
+                    <small>Score must be between 0 and 100</small>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-paper-plane"></i> Submit Exam
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

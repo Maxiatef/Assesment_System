@@ -1,0 +1,328 @@
+@model Assesment.Models.ExamResult
+
+@{
+    ViewData["Title"] = "Exam Result";
+}
+
+<style>
+    .result-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .result-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .result-header h2 {
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .stat-card i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .rank-badge {
+        display: inline-block;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+    }
+
+    .rank-platinum {
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        color: #4338ca;
+    }
+
+    .rank-gold {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #92400e;
+    }
+
+    .rank-none {
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        color: #374151;
+    }
+
+    .leaderboard {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .leaderboard-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .leaderboard-header h3 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .leaderboard-body {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .leaderboard-item {
+        display: flex;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        transition: background 0.2s ease;
+    }
+
+    .leaderboard-item:hover {
+        background: #f9fafb;
+    }
+
+    .leaderboard-item:last-child {
+        border-bottom: none;
+    }
+
+    .rank-number {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-right: 1.5rem;
+    }
+
+    .rank-number.top-3 {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    .student-info {
+        flex: 1;
+    }
+
+    .student-name {
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 1.1rem;
+    }
+
+    .score-badge {
+        background: #ecfdf5;
+        color: #059669;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .action-buttons {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #e5e7eb;
+    }
+
+    .action-buttons .btn {
+        margin: 0 0.5rem;
+    }
+
+    @@media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .result-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+        }
+
+        .rank-badge {
+            font-size: 1.2rem;
+            padding: 0.75rem 1.5rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .leaderboard-item {
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .rank-number {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+
+        .student-name {
+            font-size: 1rem;
+        }
+
+        .score-badge {
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .action-buttons .btn {
+            margin: 0;
+            width: 100%;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+        }
+
+        .leaderboard-header h3 {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+
+<div class="result-container">
+    <div class="result-header">
+        <h2><i class="fas fa-trophy"></i> Exam Results</h2>
+        <p class="text-muted">@Model.Exam?.Title</p>
+    </div>
+
+    <div class="text-center">
+        @{
+            var rankClass = ViewBag.RankTitle == "Platinum" ? "rank-platinum" : 
+                           ViewBag.RankTitle == "Gold" ? "rank-gold" : "rank-none";
+        }
+        <div class="rank-badge @rankClass">
+            @if (ViewBag.RankTitle == "Platinum")
+            {
+                <i class="fas fa-gem"></i>
+            }
+            else if (ViewBag.RankTitle == "Gold")
+            {
+                <i class="fas fa-medal"></i>
+            }
+            else
+            {
+                <i class="fas fa-certificate"></i>
+            }
+            @ViewBag.RankTitle
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-star"></i>
+            <div class="stat-value">@Model.Score</div>
+            <div class="stat-label">Your Score</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-ranking-star"></i>
+            <div class="stat-value">#@ViewBag.Rank</div>
+            <div class="stat-label">Your Rank</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div class="stat-value">@ViewBag.TotalStudents</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+    </div>
+
+    <div class="leaderboard">
+        <div class="leaderboard-header">
+            <h3><i class="fas fa-list-ol"></i> Leaderboard</h3>
+        </div>
+        <div class="leaderboard-body">
+            @foreach (var result in ViewBag.AllResults)
+            {
+                <div class="leaderboard-item">
+                    <div class="rank-number @(result.Rank <= 3 ? "top-3" : "")">
+                        @if (result.Rank == 1)
+                        {
+                            <i class="fas fa-crown"></i>
+                        }
+                        else
+                        {
+                            @result.Rank
+                        }
+                    </div>
+                    <div class="student-info">
+                        <div class="student-name">
+                            @result.Name
+                            @if (result.Rank == (int)ViewBag.Rank)
+                            {
+                                <span class="badge bg-primary ms-2">You</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="score-badge">
+                        @result.Score pts
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a href="@Url.Action("Index")" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Exams
+        </a>
+        <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</div>
